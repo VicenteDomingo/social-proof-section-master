@@ -1,0 +1,1 @@
+"Developer".charAt(4);

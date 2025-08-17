@@ -1,0 +1,198 @@
+
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
+
+:root {
+    --clr-primary-Very-Dark-Magenta:
+        #502050;
+    --clr-primary-Soft-Pink: #ee6804;
+    --clr-neutral-Dark-Grayish-Magenta: #937b92;
+    --clr-neutral-Light-Grayish-Magenta: #f7f2f7;
+    --clr-neutral-White: #ffffff;
+    --ff: "League Spartan", sans-serif; 
+    --fs-body: 1rem; 
+    --fs-title: 2rem;
+    --fw-400: 400;
+    --fw-500: 500; 
+    --fw-700: 700; 
+}
+
+/* reset */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1 {
+    line-height: .9;
+}
+
+body {
+    font-family: var(--ff);
+    font-weight: var(--fw-400);
+    font-size: var(--fs-body);
+    line-height: 1.5;
+    color: var(--clr-neutral-Dark-Grayish-Magenta);
+    background: url(images/bg-pattern-top-desktop.svg) top left,
+    url(images/bg-pattern-bottom-desktop.svg) bottom right;
+    background-repeat: no-repeat;
+    background-color: var(--clr-neutral-White);
+}
+
+/* helper classes */
+.flex {
+    display: flex;
+    align-items: center;
+}
+
+/* text styles/typography */
+.title {
+    font-size: var(--fs-title);
+    margin-bottom: 1rem;
+}
+
+.title, .rating-text {
+    font-weight: var(--fw-700);
+    color: var(--clr-primary-Very-Dark-Magenta);
+}
+
+.user-name {
+    font-weight: var(--fw-700);
+    color: var(--clr-neutral-White);
+}
+
+.user-stat {
+    color: var(--clr-primary-Soft-Pink);
+}
+
+.social-row-desc {
+    text-align: center;
+}
+
+/* layout stat */
+.social-container {
+    margin: 4rem 1.5rem;
+}
+
+.social-row {
+    flex-direction: column;
+}
+
+.social-content {
+    gap: 2rem;
+}
+
+.rating-item {
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.rating > * + * {
+    margin-top: 1rem;
+}
+
+.card-container {
+    gap: 1rem;
+    margin-top: 4rem;
+}
+
+/* general styles */
+.user-info {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+} 
+
+.user-info img {
+    max-width: 3em;
+    border-radius: 50%;
+}
+
+.card {
+    color: var(--clr-neutral-Light-Grayish-Magenta);
+    background-color: var(--clr-primary-Very-Dark-Magenta);
+    border-radius: .5rem;
+    padding: 2rem;
+}
+
+.stars {
+    gap: .5rem;
+}
+
+.rating-item {
+    display: inline-flex;
+    width: 100%;
+    border-radius: .3rem;
+    padding: .8rem;
+    background: hsla(302, 10%, 53%, 0.2);
+
+}
+
+/* media queries */
+@media (min-width:768px) {
+    .social-row-desc {
+        text-align: left;
+    }
+    .social-content, .card-container {
+        flex-direction: row;
+    }
+    .social-content > * {
+        flex-basis: 50%;
+    }
+    
+}
+
+@media (min-width:1024px) {
+    :root {
+        --fs-title: 3rem
+    }
+    .wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100dvh;
+    }
+    .social-container {
+        max-width: 65em;
+    }
+    .social-row-desc {
+        
+        flex-basis: 40%;
+    }
+    .social-content {
+        justify-content: space-between;
+    }
+    .rating {
+        display: flex;
+        align-items: flex-end;
+        flex-direction: column;
+    }
+    .rating > *:nth-child(1) {
+        margin-right: 6rem;
+    }
+    .rating > *:nth-child(2) {
+        margin-right: 3rem;
+    }
+    .rating-item {
+        gap: 2rem;
+        flex-direction: row;
+        width: 85%;
+        justify-content: center;
+    }
+    .card-container {
+        margin-top: 1rem;
+    }
+    .card-container > *:nth-child(2) {
+        margin-top: 2rem;
+    }
+    .card-container > *:nth-child(3) {
+        margin-top: 4rem;
+    }
+
+}
